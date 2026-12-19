@@ -1,3 +1,6 @@
 [submodule "deps/networking"]
 	path = deps/networking
 	url = git@github.com:20k/networking.git
+[submodule "deps/toolkit"]
+	path = deps/toolkit
+	url = git@github.com:20k/toolkit.git

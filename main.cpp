@@ -12,6 +12,8 @@
 #include <networking/networking_compat.hpp>
 #include <stdlib.h>
 #include <stdio.h>
+#include <toolkit/clock.hpp>
+#include <thread>
 
 std::string read(const std::string& file)
 {
@@ -236,7 +238,19 @@ void task_crashdump(bool local, bool by_exception)
     else
         conn->connect(0, 1285, "127.0.0.1", true);
 
-    while(conn->connection_in_progress()){}
+    steady_timer t;
+
+    while(conn->connection_in_progress())
+    {
+        if(t.get_elapsed_time_s() > 7)
+        {
+            conn->terminate();
+            exit(1);
+            return;
+        }
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
 
     printf("Post spin\n");
 
