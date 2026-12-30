@@ -90,6 +90,8 @@
 		<Unit filename="deps/networking/networking_compat.hpp" />
 		<Unit filename="deps/networking/networking_steam.cpp" />
 		<Unit filename="deps/networking/networking_steam.hpp" />
+		<Unit filename="deps/toolkit/clock.cpp" />
+		<Unit filename="deps/toolkit/clock.hpp" />
 		<Unit filename="main.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />

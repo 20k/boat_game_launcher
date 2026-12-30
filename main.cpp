@@ -67,6 +67,9 @@ std::string read_file(const std::string& name)
 
 void task_launch()
 {
+    std::ofstream* crash = new std::ofstream("launcher_log.txt");
+    std::cout.rdbuf(crash->rdbuf());
+
     // Init SDL
     SDL_Init(SDL_INIT_VIDEO);
 
@@ -286,9 +289,6 @@ void task_crashdump(bool local, bool by_exception)
 
 int main(int argc, char* argv[])
 {
-    std::ofstream* crash = new std::ofstream("launcher_log.txt");
-    std::cout.rdbuf(crash->rdbuf());
-
     bool crashdump = false;
     bool local = false;
     bool by_exception = false;
